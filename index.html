@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard-layout.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1><i class="fas fa-chart-line"></i> Crypto Dashboard</h1>
+            <nav>
+                <ul>
+                    <li><a href="#overview"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                    <li><a href="#market-data"><i class="fas fa-chart-area"></i> Market Data</a></li>
+                    <li><a href="#models"><i class="fas fa-brain"></i> Models</a></li>
+                    <li><a href="#trading"><i class="fas fa-exchange-alt"></i> Trading</a></li>
+                    <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <section id="overview" class="dashboard-section">
+            <h2><i class="fas fa-info-circle"></i> Dashboard Overview</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Total P&L</h3>
+                    <p>$12,345.67</p>
+                </div>
+                <div class="card">
+                    <h3>Active Trades</h3>
+                    <p>5</p>
+                </div>
+                <div class="card">
+                    <h3>Model Accuracy</h3>
+                    <p>85.2%</p>
+                </div>
+                <div class="card">
+                    <h3>Market Volatility</h3>
+                    <p>High</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="market-data" class="dashboard-section">
+            <h2><i class="fas fa-bitcoin"></i> Market Data Analysis</h2>
+            <p>Placeholder for real-time market data, charts, and coin scanning results.</p>
+            <!-- This area would be populated by JavaScript with data from your backend -->
+        </section>
+
+        <section id="models" class="dashboard-section">
+            <h2><i class="fas fa-cogs"></i> Model Performance</h2>
+            <p>Placeholder for model prediction insights, training progress, and ensemble results.</p>
+            <!-- This area would be populated by JavaScript with data from your backend -->
+        </section>
+
+        <section id="trading" class="dashboard-section">
+            <h2><i class="fas fa-money-bill-wave"></i> Trading Activity</h2>
+            <p>Placeholder for trade history, open positions, and risk management metrics.</p>
+            <!-- This area would be populated by JavaScript with data from your backend -->
+        </section>
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2023 Crypto Trading Bot. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

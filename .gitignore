@@ -1,0 +1,10 @@
+logs/
+__pycache__/
+*.pyc
+.env
+.venv/
+virtual_env/
+venv/
+models/*.h5
+models/*.pkl
+models/*.zip

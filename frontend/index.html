@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Bot - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>🤖 Trading Bot</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="trading">
+                    <span class="icon">💹</span>
+                    <span>Trading</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analysis">
+                    <span class="icon">📈</span>
+                    <span>Analysis</span>
+                </a>
+                <a href="#" class="nav-item" data-page="backtesting">
+                    <span class="icon">🧪</span>
+                    <span>Backtesting</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-page="logs">
+                    <span class="icon">📋</span>
+                    <span>Logs</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status">
+                    <span class="status-indicator online"></span>
+                    <span>Online</span>
+                </div>
+                <p>v2.0.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h2 id="page-title">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <button>🔍</button>
+                    </div>
+                    <div class="user-menu">
+                        <button class="notification-btn">🔔</button>
+                        <button class="user-btn">👤</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Total Equity</div>
+                            <div class="metric-value">$45,230.50</div>
+                            <div class="metric-change positive">+12.5%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Daily P&L</div>
+                            <div class="metric-value">$1,250.00</div>
+                            <div class="metric-change positive">+2.8%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Win Rate</div>
+                            <div class="metric-value">62.5%</div>
+                            <div class="metric-change positive">+5.2%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Open Positions</div>
+                            <div class="metric-value">4</div>
+                            <div class="metric-change neutral">↔️</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Sharpe Ratio</div>
+                            <div class="metric-value">1.85</div>
+                            <div class="metric-change positive">+0.15</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Max Drawdown</div>
+                            <div class="metric-value">-8.5%</div>
+                            <div class="metric-change negative">↓</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <h3>Equity Curve</h3>
+                            <canvas id="equityChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Daily Returns</h3>
+                            <canvas id="returnsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="tables-grid">
+                        <div class="table-container">
+                            <h3>Open Positions</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Entry Price</th>
+                                        <th>Current Price</th>
+                                        <th>Quantity</th>
+                                        <th>P&L</th>
+                                        <th>P&L %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>BTCUSDT</td>
+                                        <td>$42,500.50</td>
+                                        <td>$43,200.00</td>
+                                        <td>0.5</td>
+                                        <td class="positive">+$348.25</td>
+                                        <td class="positive">+1.63%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ETHUSDT</td>
+                                        <td>$2,250.75</td>
+                                        <td>$2,310.50</td>
+                                        <td>5.0</td>
+                                        <td class="positive">+$299.75</td>
+                                        <td class="positive">+1.33%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>BNBUSDT</td>
+                                        <td>$615.30</td>
+                                        <td>$625.80</td>
+                                        <td>10.0</td>
+                                        <td class="positive">+$105.00</td>
+                                        <td class="positive">+1.71%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-container">
+                            <h3>Recent Trades</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Symbol</th>
+                                        <th>Side</th>
+                                        <th>Price</th>
+                                        <th>Qty</th>
+                                        <th>P&L</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>10:30</td>
+                                        <td>BTCUSDT</td>
+                                        <td><span class="badge buy">BUY</span></td>
+                                        <td>$43,200.00</td>
+                                        <td>0.5</td>
+                                        <td class="positive">+$348.25</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10:15</td>
+                                        <td>ETHUSDT</td>
+                                        <td><span class="badge sell">SELL</span></td>
+                                        <td>$2,310.50</td>
+                                        <td>5.0</td>
+                                        <td class="positive">+$299.75</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trading Page -->
+                <div id="trading" class="page">
+                    <div class="trading-container">
+                        <div class="symbols-panel">
+                            <h3>Active Symbols</h3>
+                            <div class="symbols-list">
+                                <div class="symbol-item">
+                                    <div class="symbol-name">BTCUSDT</div>
+                                    <div class="symbol-price">$43,200.00</div>
+                                    <div class="symbol-change positive">+1.5%</div>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-name">ETHUSDT</div>
+                                    <div class="symbol-price">$2,310.50</div>
+                                    <div class="symbol-change positive">+2.1%</div>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-name">BNBUSDT</div>
+                                    <div class="symbol-price">$625.80</div>
+                                    <div class="symbol-change negative">-0.8%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="trade-form">
+                            <h3>Quick Trade</h3>
+                            <form id="tradeForm">
+                                <div class="form-group">
+                                    <label>Symbol</label>
+                                    <select id="tradeSymbol">
+                                        <option>BTCUSDT</option>
+                                        <option>ETHUSDT</option>
+                                        <option>BNBUSDT</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Side</label>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="side" value="BUY" checked> BUY</label>
+                                        <label><input type="radio" name="side" value="SELL"> SELL</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quantity</label>
+                                    <input type="number" id="quantity" min="0.001" value="0.1" step="0.001">
+                                </div>
+                                <div class="form-group">
+                                    <label>Order Type</label>
+                                    <select id="orderType">
+                                        <option>Market</option>
+                                        <option>Limit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" id="priceGroup" style="display:none;">
+                                    <label>Price</label>
+                                    <input type="number" id="price" min="0.01" value="43200.00" step="0.01">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Page -->
+                <div id="analysis" class="page">
+                    <div class="analysis-controls">
+                        <div class="control-group">
+                            <label>Symbol</label>
+                            <select id="analysisSymbol">
+                                <option>BTCUSDT</option>
+                                <option>ETHUSDT</option>
+                                <option>BNBUSDT</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Timeframe</label>
+                            <select id="analysisInterval">
+                                <option>1m</option>
+                                <option>5m</option>
+                                <option>15m</option>
+                                <option selected>1h</option>
+                                <option>4h</option>
+                                <option>1d</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary">Analyze</button>
+                    </div>
+
+                    <div class="analysis-grid">
+                        <div class="chart-container">
+                            <h3>Price Action</h3>
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                        <div class="indicators-panel">
+                            <h3>Technical Indicators</h3>
+                            <table class="indicators-table">
+                                <tr>
+                                    <td>RSI</td>
+                                    <td>65.5</td>
+                                    <td><span class="badge warning">Overbought</span></td>
+                                </tr>
+                                <tr>
+                                    <td>MACD</td>
+                                    <td>0.25</td>
+                                    <td><span class="badge success">Bullish</span></td>
+                                </tr>
+                                <tr>
+                                    <td>EMA20</td>
+                                    <td>$43,150.00</td>
+                                    <td><span class="badge success">Above</span></td>
+                                </tr>
+                                <tr>
+                                    <td>EMA50</td>
+                                    <td>$42,800.00</td>
+                                    <td><span class="badge success">Above</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="predictions-panel">
+                        <h3>Model Predictions</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Signal</th>
+                                    <th>Confidence</th>
+                                    <th>Expected Return</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LSTM</td>
+                                    <td><span class="badge buy">BUY</span></td>
+                                    <td>68%</td>
+                                    <td>+0.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>XGBoost</td>
+                                    <td><span class="badge hold">HOLD</span></td>
+                                    <td>55%</td>
+                                    <td>+0.1%</td>
+                                </tr>
+                                <tr>
+                                    <td>Transformer</td>
+                                    <td><span class="badge buy">BUY</span></td>
+                                    <td>70%</td>
+                                    <td>+0.6%</td>
+                                </tr>
+                                <tr>
+                                    <td>Ensemble</td>
+                                    <td><span class="badge buy">BUY</span></td>
+                                    <td>75%</td>
+                                    <td>+0.55%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Backtesting Page -->
+                <div id="backtesting" class="page">
+                    <div class="backtest-controls">
+                        <div class="control-group">
+                            <label>Symbol</label>
+                            <select id="backtestSymbol">
+                                <option>BTCUSDT</option>
+                                <option>ETHUSDT</option>
+                                <option>BNBUSDT</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Start Date</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="control-group">
+                            <label>End Date</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        <div class="control-group">
+                            <label>Interval</label>
+                            <select id="backtestInterval">
+                                <option>1h</option>
+                                <option>4h</option>
+                                <option>1d</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Run Backtest</button>
+                    </div>
+
+                    <div class="backtest-results">
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <div class="result-label">Total Return</div>
+                                <div class="result-value">45.2%</div>
+                                <div class="result-change positive">+12.5%</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Sharpe Ratio</div>
+                                <div class="result-value">1.85</div>
+                                <div class="result-change positive">+0.15</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Max Drawdown</div>
+                                <div class="result-value">-8.5%</div>
+                                <div class="result-change negative">↓</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Win Rate</div>
+                                <div class="result-value">62.5%</div>
+                                <div class="result-change positive">+5.2%</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Profit Factor</div>
+                                <div class="result-value">2.45</div>
+                                <div class="result-change positive">+0.25</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Total Trades</div>
+                                <div class="result-value">245</div>
+                                <div class="result-change neutral">↔️</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>Backtest Equity Curve</h3>
+                            <canvas id="backtestChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page">
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" data-tab="exchange">Exchange</button>
+                        <button class="tab-btn" data-tab="trading">Trading</button>
+                        <button class="tab-btn" data-tab="models">Models</button>
+                        <button class="tab-btn" data-tab="data">Data</button>
+                        <button class="tab-btn" data-tab="notifications">Notifications</button>
+                    </div>
+
+                    <div class="settings-content">
+                        <!-- Exchange Settings -->
+                        <div id="exchange-tab" class="tab-content active">
+                            <h3>Exchange Configuration</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Exchange</label>
+                                    <select>
+                                        <option>Binance</option>
+                                        <option>Coinbase</option>
+                                        <option>Kraken</option>
+                                        <option>Bybit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>API Key</label>
+                                    <input type="password" placeholder="Enter API Key">
+                                </div>
+                                <div class="form-group">
+                                    <label>API Secret</label>
+                                    <input type="password" placeholder="Enter API Secret">
+                                </div>
+                                <div class="form-group">
+                                    <label><input type="checkbox"> Use Testnet</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Exchange</button>
+                            </form>
+                        </div>
+
+                        <!-- Trading Settings -->
+                        <div id="trading-tab" class="tab-content">
+                            <h3>Trading Parameters</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Risk Per Trade (%)</label>
+                                    <input type="range" min="0.1" max="5" value="1" step="0.1">
+                                    <span id="riskValue">1%</span>
+                                </div>
+                                <div class="form-group">
+                                    <label>Max Positions</label>
+                                    <input type="number" min="1" max="20" value="6">
+                                </div>
+                                <div class="form-group">
+                                    <label>Stop Loss Multiplier (x ATR)</label>
+                                    <input type="number" min="0.5" max="5" value="2" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Take Profit Multiplier (x ATR)</label>
+                                    <input type="number" min="0.5" max="10" value="3" step="0.1">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Trading Settings</button>
+                            </form>
+                        </div>
+
+                        <!-- Model Settings -->
+                        <div id="models-tab" class="tab-content">
+                            <h3>Model Configuration</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Select Models</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" checked> LSTM</label>
+                                        <label><input type="checkbox" checked> GRU</label>
+                                        <label><input type="checkbox" checked> Transformer</label>
+                                        <label><input type="checkbox"> XGBoost</label>
+                                        <label><input type="checkbox"> LightGBM</label>
+                                        <label><input type="checkbox" checked> Ensemble</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Ensemble Method</label>
+                                    <select>
+                                        <option selected>Weighted Average</option>
+                                        <option>Stacking</option>
+                                        <option>Blending</option>
+                                        <option>Voting</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Model Settings</button>
+                            </form>
+                        </div>
+
+                        <!-- Data Settings -->
+                        <div id="data-tab" class="tab-content">
+                            <h3>Data Collection</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Timeframes</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox"> 1m</label>
+                                        <label><input type="checkbox"> 5m</label>
+                                        <label><input type="checkbox"> 15m</label>
+                                        <label><input type="checkbox" checked> 1h</label>
+                                        <label><input type="checkbox" checked> 4h</label>
+                                        <label><input type="checkbox" checked> 1d</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Collection Interval (minutes)</label>
+                                    <input type="number" min="1" max="60" value="5">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Data Settings</button>
+                            </form>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div id="notifications-tab" class="tab-content">
+                            <h3>Notifications</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label><input type="checkbox"> Enable Telegram</label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Telegram Token</label>
+                                    <input type="password" placeholder="Enter Telegram Token">
+                                </div>
+                                <div class="form-group">
+                                    <label>Chat ID</label>
+                                    <input type="text" placeholder="Enter Chat ID">
+                                </div>
+                                <div class="form-group">
+                                    <label><input type="checkbox"> Enable Email</label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" placeholder="Enter Email">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Notification Settings</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logs Page -->
+                <div id="logs" class="page">
+                    <div class="logs-controls">
+                        <div class="control-group">
+                            <label>Log Level</label>
+                            <select id="logLevel">
+                                <option>All</option>
+                                <option selected>INFO</option>
+                                <option>WARNING</option>
+                                <option>ERROR</option>
+                                <option>DEBUG</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary">Clear Logs</button>
+                    </div>
+
+                    <div class="logs-container">
+                        <table class="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Level</th>
+                                    <th>Service</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsBody">
+                                <tr>
+                                    <td>2024-01-15 10:30:45</td>
+                                    <td><span class="badge info">INFO</span></td>
+                                    <td>trading_service</td>
+                                    <td>BUY signal generated for BTCUSDT</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 10:30:30</td>
+                                    <td><span class="badge info">INFO</span></td>
+                                    <td>model_service</td>
+                                    <td>Model ensemble prediction: 0.65 confidence</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 10:30:15</td>
+                                    <td><span class="badge warning">WARNING</span></td>
+                                    <td>data_service</td>
+                                    <td>High volatility detected on ETHUSDT</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>
